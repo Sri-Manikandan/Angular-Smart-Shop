@@ -1,0 +1,20 @@
+<nav class="flex items-center justify-between p-4 bg-gray-800 text-white">
+    @if (authService.isLoggedIn()) {
+        <div class="flex items-center space-x-2">
+            <span class="font-semibold text-lg">SmartShop</span>
+            @if (currentUser$ | async; as user) {
+                <span class="text-gray-300 text-sm ml-4">Hello, {{ user.firstName }}!</span>
+            }
+        </div>
+    }
+    <ul class="flex space-x-4">
+        <li class="hover:text-gray-300"><a routerLink="dashboard">Dashboard</a></li>
+        <li class="hover:text-gray-300"><a routerLink="profile">Profile</a></li>
+        <li class="hover:text-gray-300"><a routerLink="products">Products</a></li>
+        @if (authService.isLoggedIn()) {
+            <li class="hover:text-gray-300"><a (click)="logout()">Logout</a></li>
+        } @else {
+            <li class="hover:text-gray-300"><a routerLink="login">Login</a></li>
+        }
+    </ul>
+</nav>

@@ -1,0 +1,21 @@
+<div class="max-w-2xl mx-auto pt-10 px-4">
+      @if (currentUser$ | async; as user) {
+          <h2 class="text-2xl font-bold mb-2">Welcome, {{ user.firstName }} {{ user.lastName }}!</h2>
+          <p class="text-gray-500 mb-8">Logged in as: {{ user.username }}</p>
+      }
+      <h3 class="text-lg font-semibold mb-4">Quick Navigation</h3>
+      <div class="grid grid-cols-3 gap-4">
+          <a routerLink="/products" class="block p-6 bg-blue-50 rounded-lg border border-blue-200 hover:bg-blue-100 text-center">
+              <p class="text-2xl mb-2">🛒</p>
+              <p class="font-medium text-blue-700">Products</p>
+          </a>
+          <a routerLink="/products/1" class="block p-6 bg-green-50 rounded-lg border border-green-200 hover:bg-green-100 text-center">
+              <p class="text-2xl mb-2">📦</p>
+              <p class="font-medium text-green-700">Product Details</p>
+          </a>
+          <a routerLink="/profile" class="block p-6 bg-purple-50 rounded-lg border border-purple-200 hover:bg-purple-100 text-center">
+              <p class="text-2xl mb-2">👤</p>
+              <p class="font-medium text-purple-700">Profile</p>
+          </a>
+      </div>
+  </div>
